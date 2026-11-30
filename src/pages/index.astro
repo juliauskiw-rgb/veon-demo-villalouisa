@@ -12,7 +12,8 @@ import {
 } from "../data/clinic";
 
 const NOTE = "Розділ у розробці";
-const img = (name: string, widths: number[]) => widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ");
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const img = (name: string, widths: number[]) => widths.map((w) => `${B}images/${name}-${w}.webp ${w}w`).join(", ");
 const maxYears = 5;
 
 const smallCases = [
@@ -125,7 +126,7 @@ const lviv = clinics.lviv;
 
       <div class="space">
         <figure class="space__photo">
-          <img src="/images/cabinet-800.webp" srcset={img("cabinet", [480, 800, 1200])} sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1067" loading="lazy" decoding="async" alt="Світла вітальня клініки Villa Louisa: білий диван, паркет ялинкою, високі вікна" />
+          <img src={`${B}images/cabinet-800.webp`} srcset={img("cabinet", [480, 800, 1200])} sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1067" loading="lazy" decoding="async" alt="Світла вітальня клініки Villa Louisa: білий диван, паркет ялинкою, високі вікна" />
           <figcaption>Простір клініки Villa Louisa</figcaption>
         </figure>
         <div class="space__text">
@@ -223,8 +224,8 @@ const lviv = clinics.lviv;
       <div class="feature" data-case>
         <div class="feature__media">
           <div class="case__frame" data-state="after">
-            <img class="case__before" src="/images/case-tetiana-before-1024.webp" srcset={img("case-tetiana-before", [640, 1024, 1536])} sizes="(max-width: 899px) 100vw, 56vw" width="1024" height="683" loading="lazy" decoding="async" alt="Тетяна, 35 років, усмішка до лікування елайнерами" />
-            <img class="case__after" src="/images/case-tetiana-after-1024.webp" srcset={img("case-tetiana-after", [640, 1024, 1536])} sizes="(max-width: 899px) 100vw, 56vw" width="1024" height="683" loading="lazy" decoding="async" alt="Тетяна, 35 років, усмішка після лікування елайнерами" />
+            <img class="case__before" src={`${B}images/case-tetiana-before-1024.webp`} srcset={img("case-tetiana-before", [640, 1024, 1536])} sizes="(max-width: 899px) 100vw, 56vw" width="1024" height="683" loading="lazy" decoding="async" alt="Тетяна, 35 років, усмішка до лікування елайнерами" />
+            <img class="case__after" src={`${B}images/case-tetiana-after-1024.webp`} srcset={img("case-tetiana-after", [640, 1024, 1536])} sizes="(max-width: 899px) 100vw, 56vw" width="1024" height="683" loading="lazy" decoding="async" alt="Тетяна, 35 років, усмішка після лікування елайнерами" />
           </div>
           <div class="case__toggle" role="group" aria-label="Показати фото">
             <button type="button" data-case-set="before" aria-pressed="false">До лікування</button>
@@ -249,11 +250,11 @@ const lviv = clinics.lviv;
           <li class="case-row">
             <div class="case-row__pair" style={`--nat:${c.w}px`}>
               <figure>
-                <img src={`/images/case-${c.key}-before-${c.w}.webp`} width={c.w} height={c.h} loading="lazy" decoding="async" alt={`${c.name}, до лікування`} />
+                <img src={`${B}images/case-${c.key}-before-${c.w}.webp`} width={c.w} height={c.h} loading="lazy" decoding="async" alt={`${c.name}, до лікування`} />
                 <figcaption>до</figcaption>
               </figure>
               <figure>
-                <img src={`/images/case-${c.key}-after-${c.w}.webp`} width={c.w} height={c.h} loading="lazy" decoding="async" alt={`${c.name}, після лікування`} />
+                <img src={`${B}images/case-${c.key}-after-${c.w}.webp`} width={c.w} height={c.h} loading="lazy" decoding="async" alt={`${c.name}, після лікування`} />
                 <figcaption>після</figcaption>
               </figure>
             </div>
@@ -279,7 +280,7 @@ const lviv = clinics.lviv;
       <ul class="doctors" role="list">
         {doctors.map((d) => (
           <li class="doctor">
-            <img src={`/images/${d.img}-360.webp`} srcset={`/images/${d.img}-360.webp 360w, /images/${d.img}-${d.w}.webp ${d.w}w`} sizes="120px" width="360" height={Math.round((d.h / d.w) * 360)} loading="lazy" decoding="async" alt={`${d.name}, ${d.role}`} />
+            <img src={`${B}images/${d.img}-360.webp`} srcset={`${B}images/${d.img}-360.webp 360w, ${B}images/${d.img}-${d.w}.webp ${d.w}w`} sizes="120px" width="360" height={Math.round((d.h / d.w) * 360)} loading="lazy" decoding="async" alt={`${d.name}, ${d.role}`} />
             <div class="doctor__who">
               <h3>{d.name}</h3>
               <p>{d.role}</p>
@@ -350,7 +351,7 @@ const lviv = clinics.lviv;
       </div>
       <div class="clinics">
         <figure class="clinics__photo">
-          <img src="/images/entrance-700.webp" srcset={img("entrance", [400, 700, 1172])} sizes="(max-width: 899px) 100vw, 30vw" width="700" height="1373" loading="lazy" decoding="async" alt="Вхід до клініки Villa Louisa: арочні дерев'яні двері в історичному будинку, табличка з назвою клініки" />
+          <img src={`${B}images/entrance-700.webp`} srcset={img("entrance", [400, 700, 1172])} sizes="(max-width: 899px) 100vw, 30vw" width="700" height="1373" loading="lazy" decoding="async" alt="Вхід до клініки Villa Louisa: арочні дерев'яні двері в історичному будинку, табличка з назвою клініки" />
           <figcaption>Вхід до клініки Villa Louisa</figcaption>
         </figure>
         {cityOrder.map((id) => {
