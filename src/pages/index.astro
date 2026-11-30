@@ -1,0 +1,389 @@
+---
+// Villa Louisa — homepage (design/concept.md «Усмішка за планом», ux/demo-home.md).
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import BookingDialog from "../components/BookingDialog.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Footer from "../components/Footer.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Messengers from "../components/Messengers.astro";
+import {
+  clinics, cityOrder, hours, steps, packages, systems, factors, doctors, directions, reviews, email,
+} from "../data/clinic";
+
+const NOTE = "Розділ у розробці";
+const img = (name: string, widths: number[]) => widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ");
+const maxYears = 5;
+
+const smallCases = [
+  {
+    name: "Марина, 39 років", term: "1.5 роки", problem: "Неправильний прикус, порушення естетики усмішки.",
+    solution: "Комплексне лікування з використанням елайнерів Invisalign", doctor: "Колесняк Анастасія",
+    key: "maryna", w: 306, h: 204,
+  },
+  {
+    name: "Марта, 33 роки", term: "2 візити", problem: "Тьмяний, нерівномірний колір зубів.",
+    solution: "Професійна гігієна, кабінетне відбілювання зубів Flash.", doctor: "",
+    key: "marta", w: 222, h: 148,
+  },
+  {
+    name: "Каріна, 22 роки", term: "3 візити", problem: "Пігментація кольору, демінералізація зубів",
+    solution: "Професійна гігієна, клінічне відбілювання зубів Flash та художні реставрації зубів", doctor: "",
+    key: "karina", w: 222, h: 148,
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Villa Louisa",
+      legalName: "ТОВ «Стоматологічна клініка «Вілла Луїза»»",
+      email,
+    },
+    ...cityOrder.map((id) => ({
+      "@type": "Dentist",
+      name: `Villa Louisa — ${clinics[id].city}`,
+      telephone: clinics[id].tel.replace("tel:", ""),
+      email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: clinics[id].address,
+        addressLocality: clinics[id].city,
+        addressCountry: "UA",
+      },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "20:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "16:00" },
+      ],
+      makesOffer: [
+        { "@type": "Offer", name: "Консультація ортодонта зі скануванням 3SHAPE", price: "1500", priceCurrency: "UAH" },
+        ...packages.map((p) => ({ "@type": "Offer", name: `Пакет лікування елайнерами ${p.name}`, price: p.price.replace(/\s/g, ""), priceCurrency: "UAH" })),
+      ],
+    })),
+  ],
+};
+
+const title = "Стоматологія та елайнери у Львові й Києві — Villa Louisa";
+const description = "Консультація ортодонта зі скануванням 3SHAPE — 1 500 грн. Пакети елайнерів від 97 305 грн. Клініки: Львів, Пекарська, 55; Київ, Володимирська, 10.";
+const lviv = clinics.lviv;
+---
+<Base lang="uk" title={title} description={description}>
+  <Header slot="header" />
+
+  <section id="top" class="hero surface-brand" data-rec="W-R002,G-R003,M-R003,S-R008">
+    <div class="container hero__grid">
+      <h1 class="hero__title">Елайнери й естетична стоматологія у Львові та Києві — за планом із ціною кожного кроку</h1>
+      <p class="hero__lead">Перший крок — консультація ортодонта зі скануванням 3SHAPE за 1 500 грн.</p>
+      <div class="hero__actions">
+        <button type="button" class="btn btn--light" data-book>Записатися на консультацію</button>
+        <a class="link-action" href={lviv.tel} data-city-href="tel">Подзвонити <span data-city-text="cityLoc">{lviv.cityLoc}</span></a>
+      </div>
+
+      <ol class="plan-scale" aria-label="П'ять кроків лікування">
+        {steps.map((s, i) => (
+          <li class:list={["plan-scale__tick", { "is-current": i === 0 }]} style={`--i:${i}`}>
+            <span class="plan-scale__n">{s.n}</span>
+            <span class="plan-scale__label">{s.short}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="hero__clinics">
+        {cityOrder.map((id) => (
+          <div class="hero__clinic">
+            <p class="hero__city">{clinics[id].city}</p>
+            <p>{clinics[id].address}</p>
+            <a class="hero__tel" href={clinics[id].tel}>{clinics[id].phone}</a>
+          </div>
+        ))}
+        <dl class="hours hero__hours">
+          {hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · process -->
+  <section id="process" class="section surface-light" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="process-title">П'ять кроків від консультації до стабільного результату</h2>
+        <p>Прозоро, прогнозовано та з повним розумінням кожного етапу.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        {steps.map((s, i) => (
+          <li class="step" style={`--i:${i}`}>
+            <span class="step__n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.price && <p class="step__price">{s.price}</p>}
+          </li>
+        ))}
+      </ol>
+
+      <div class="space">
+        <figure class="space__photo">
+          <img src="/images/cabinet-800.webp" srcset={img("cabinet", [480, 800, 1200])} sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1067" loading="lazy" decoding="async" alt="Світла вітальня клініки Villa Louisa: білий диван, паркет ялинкою, високі вікна" />
+          <figcaption>Простір клініки Villa Louisa</figcaption>
+        </figure>
+        <div class="space__text">
+          <p class="voice">Створили простір, де немає місця лікарняній атмосфері. На вас чекає персональний супровід, турбота та абсолютний спокій з першої хвилини.</p>
+          <p class="voice-source">З опису клініки. Персональний супровід куратором на всіх етапах, за даними клініки.</p>
+          <div class="space__actions">
+            <button type="button" class="btn btn--outline" data-book>Консультація щодо мого випадку</button>
+            <FutureLink note={NOTE}>Детальніше про консультацію</FutureLink>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · aligners: packages as bars on a 0–5 year axis -->
+  <section id="aligners" class="section surface-stone" aria-labelledby="aligners-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="aligners-title">Елайнери Invisalign, Ordoline та Aesthetic: пакети з терміном і ціною</h2>
+        <p>Остаточний та незмінний кошторис клініка формує після цифрової діагностики та індивідуального планування.</p>
+      </div>
+
+      <div class="systems" role="group" aria-label="Система елайнерів">
+        {systems.map((s, i) => (
+          <button type="button" data-system-set={s.id} aria-pressed={i === 1 ? "true" : "false"}>{s.label}</button>
+        ))}
+      </div>
+
+      <div class="packages" id="prices" data-packages data-active="ordoline" data-reveal>
+        <div class="pkg-axis" aria-hidden="true">
+          <span class="pkg-axis__name">Пакет</span>
+          <span class="pkg-axis__scale">
+            {[0, 1, 2, 3, 4, 5].map((y) => (
+              <span style={`left:${(y / maxYears) * 100}%`}>{y === 0 ? "старт" : y === 1 ? "1 рік" : y === 5 ? "5 років" : `${y} роки`}</span>
+            ))}
+          </span>
+          <span class="pkg-axis__price">Вартість пакета</span>
+        </div>
+        <ul role="list">
+          {packages.map((p, i) => (
+            <li class="pkg" data-system={p.system} style={`--i:${i};--w:${(p.years / maxYears) * 100}%`}>
+              <div class="pkg__name">
+                <h3>{p.name}</h3>
+              </div>
+              <div class="pkg__track" aria-hidden="true">
+                <span class="pkg__bar"></span>
+                <span class="pkg__term">{p.term}</span>
+              </div>
+              <p class="pkg__price">{p.price}<small>грн</small></p>
+              <details class="pkg__more">
+                <summary>Що входить у вартість</summary>
+                <ul role="list">{p.includes.map((x) => <li>{x}</li>)}</ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="terms">
+        <div class="terms__factors">
+          <h3>Від чого залежить вартість лікування</h3>
+          <ol>
+            {factors.map((f) => (<li><strong>{f.title}</strong><span>{f.text}</span></li>))}
+          </ol>
+        </div>
+        <div class="terms__money">
+          <h3>Оплата</h3>
+          <ul role="list">
+            <li><strong>Можлива оплата частинами</strong><span>Складне та тривале лікування не обов'язково оплачувати одразу.</span></li>
+            <li><strong>Відсутність прихованих платежів</strong><span>Сума, зафіксована у плані лікування після діагностики, є остаточною та не змінюється в процесі.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aligners__actions">
+        <button type="button" class="btn btn--brand" data-book>Записатися на консультацію</button>
+        <div class="links-row">
+          <FutureLink note={NOTE}>Елайнери Invisalign</FutureLink>
+          <FutureLink note={NOTE}>Елайнери Ordoline</FutureLink>
+          <FutureLink note={NOTE}>3D планувальний центр</FutureLink>
+          <FutureLink note={NOTE}>Усі ціни</FutureLink>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · results -->
+  <section id="results" class="section surface-brand" aria-labelledby="results-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="results-title">Результати лікування пацієнтів Villa Louisa</h2>
+        <p>Приклади реальних клінічних випадків пацієнтів клініки.</p>
+      </div>
+
+      <div class="feature" data-case>
+        <div class="feature__media">
+          <div class="case__frame" data-state="after">
+            <img class="case__before" src="/images/case-tetiana-before-1024.webp" srcset={img("case-tetiana-before", [640, 1024, 1536])} sizes="(max-width: 899px) 100vw, 56vw" width="1024" height="683" loading="lazy" decoding="async" alt="Тетяна, 35 років, усмішка до лікування елайнерами" />
+            <img class="case__after" src="/images/case-tetiana-after-1024.webp" srcset={img("case-tetiana-after", [640, 1024, 1536])} sizes="(max-width: 899px) 100vw, 56vw" width="1024" height="683" loading="lazy" decoding="async" alt="Тетяна, 35 років, усмішка після лікування елайнерами" />
+          </div>
+          <div class="case__toggle" role="group" aria-label="Показати фото">
+            <button type="button" data-case-set="before" aria-pressed="false">До лікування</button>
+            <button type="button" data-case-set="after" aria-pressed="true">Після</button>
+          </div>
+        </div>
+        <div class="feature__text">
+          <h3>Тетяна, 35 років</h3>
+          <dl class="case-facts">
+            <div><dt>Лікування</dt><dd>16 місяців</dd></div>
+            <div><dt>Проблема</dt><dd>Скупченість зубів, неправильне положення ікол</dd></div>
+            <div><dt>Рішення</dt><dd>Елайнери Invisalign</dd></div>
+            <div><dt>Лікар</dt><dd>Ватрич Наталія</dd></div>
+          </dl>
+          <div><button type="button" class="btn btn--outline" data-book>Хочу такий результат</button></div>
+          <div class="feature__links"><FutureLink note={NOTE}>Усі результати лікування</FutureLink></div>
+        </div>
+      </div>
+
+      <ul class="cases" role="list">
+        {smallCases.map((c) => (
+          <li class="case-row">
+            <div class="case-row__pair" style={`--nat:${c.w}px`}>
+              <figure>
+                <img src={`/images/case-${c.key}-before-${c.w}.webp`} width={c.w} height={c.h} loading="lazy" decoding="async" alt={`${c.name}, до лікування`} />
+                <figcaption>до</figcaption>
+              </figure>
+              <figure>
+                <img src={`/images/case-${c.key}-after-${c.w}.webp`} width={c.w} height={c.h} loading="lazy" decoding="async" alt={`${c.name}, після лікування`} />
+                <figcaption>після</figcaption>
+              </figure>
+            </div>
+            <div class="case-row__text">
+              <h3>{c.name}</h3>
+              <dl><dt>Лікування</dt><dd>{c.term}</dd></dl>
+              <dl><dt>Проблема</dt><dd>{c.problem}</dd></dl>
+              <dl><dt>Рішення</dt><dd>{c.solution}{c.doctor && `. Лікар: ${c.doctor}`}</dd></dl>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · team -->
+  <section id="team" class="section surface-light" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="team-title">Лікарі, які ведуть план — у Львові та Києві</h2>
+        <p>Над кожним клінічним випадком працює команда вузькопрофільних спеціалістів.</p>
+      </div>
+      <ul class="doctors" role="list">
+        {doctors.map((d) => (
+          <li class="doctor">
+            <img src={`/images/${d.img}-360.webp`} srcset={`/images/${d.img}-360.webp 360w, /images/${d.img}-${d.w}.webp ${d.w}w`} sizes="120px" width="360" height={Math.round((d.h / d.w) * 360)} loading="lazy" decoding="async" alt={`${d.name}, ${d.role}`} />
+            <div class="doctor__who">
+              <h3>{d.name}</h3>
+              <p>{d.role}</p>
+            </div>
+            <p class="doctor__city">{d.city}</p>
+            <p class="doctor__exp"><span>{d.exp}</span>{d.note && <span>{d.note}</span>}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="team__actions">
+        <button type="button" class="btn btn--outline" data-book>Записатися до лікаря</button>
+        <FutureLink note={NOTE}>Уся команда</FutureLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · other directions by reason to come -->
+  <section id="services" class="section surface-light services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="services-title">Інші напрями — з орієнтиром ціни</h2>
+        <p>Знайдіть свій привід звернутися: напрям, лікар або орієнтир ціни з прайсу клініки.</p>
+      </div>
+      <ul class="services-list" role="list">
+        {directions.map((d) => (
+          <li class="direction">
+            <p class="direction__reason">{d.reason}</p>
+            <div class="direction__body">
+              <FutureLink note={NOTE}>{d.service}</FutureLink>
+              <p class="direction__price">{d.price}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 · reviews -->
+  <section id="reviews" class="section surface-brand" aria-labelledby="reviews-title">
+    <div class="container reviews-grid">
+      <h2 id="reviews-title" class="rating__title">Відгуки пацієнтів</h2>
+      <div class="rating" data-rec="W-R008,M-R005">
+        <p class="rating__value" aria-hidden="true">4.8</p>
+        <p class="rating__count">Рейтинг 4.8, 82 відгуки на top20.ua</p>
+        <p>Профіль клініки у Львові. Дані перевірено 30.11.2026.</p>
+      </div>
+      <div class="quotes">
+        {reviews.map((r, i) => (
+          <figure class:list={["quote", { "quote--main": i === 0 }]}>
+            <blockquote><p>{r.text}</p></blockquote>
+            <figcaption><strong>{r.name}</strong>, {r.city}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="reviews__source">
+        <p>Відгуки наведено дослівно з розділу «Відгуки» сайту клініки.</p>
+        <FutureLink note={NOTE}>Усі відгуки</FutureLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · two clinics -->
+  <section id="contacts" class="section surface-light" aria-labelledby="contacts-title" data-rec="W-R006">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="contacts-title">Дві клініки: Львів і Київ</h2>
+        <p>Обидві клініки працюють за попереднім записом, графік однаковий.</p>
+      </div>
+      <div class="clinics">
+        <figure class="clinics__photo">
+          <img src="/images/entrance-700.webp" srcset={img("entrance", [400, 700, 1172])} sizes="(max-width: 899px) 100vw, 30vw" width="700" height="1373" loading="lazy" decoding="async" alt="Вхід до клініки Villa Louisa: арочні дерев'яні двері в історичному будинку, табличка з назвою клініки" />
+          <figcaption>Вхід до клініки Villa Louisa</figcaption>
+        </figure>
+        {cityOrder.map((id) => {
+          const c = clinics[id];
+          return (
+            <div class="clinic">
+              <h3>{c.city}</h3>
+              <p>{c.address}</p>
+              <a class="clinic__tel" href={c.tel}>{c.phone}</a>
+              <Messengers clinic={c} />
+              <dl class="hours">
+                {hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+              </dl>
+              <p class="clinic__note">Працюємо за попереднім записом.</p>
+              <a class="link-action" href={c.map} target="_blank" rel="noopener">Маршрут на карті</a>
+            </div>
+          );
+        })}
+        <div class="clinics__bottom">
+          <button type="button" class="btn btn--brand" data-book>Записатися на консультацію</button>
+          <a class="link-action" href={`mailto:${email}`}>{email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <style is:global>
+    .btn { white-space: nowrap; }
+  </style>
+
+  <BookingDialog />
+  <MobileBar />
+  <Footer slot="footer" />
+</Base>

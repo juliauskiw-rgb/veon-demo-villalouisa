@@ -1,0 +1,31 @@
+---
+// «Записатися» window (W-R003): 1) clinic Львів / Київ, 2) real channels of that clinic and hours.
+// Sends nothing — there is no fake success state (demo.md §6).
+import CitySwitch from "./CitySwitch.astro";
+import Messengers from "./Messengers.astro";
+import { clinics, hours } from "../data/clinic";
+const lviv = clinics.lviv;
+---
+<dialog class="booking" id="booking" aria-labelledby="booking-title" data-booking data-rec="W-R003">
+  <div class="booking__panel">
+    <button type="button" class="icon-btn booking__close" data-booking-close aria-label="Закрити вікно запису">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <h2 class="booking__title" id="booking-title">Запис на консультацію</h2>
+    <p class="booking__lead">Консультація ортодонта зі скануванням 3SHAPE — 1 500 грн.</p>
+
+    <p class="booking__step" id="booking-step-1">1. Оберіть клініку</p>
+    <CitySwitch class="city-switch--large" label="Оберіть клініку" />
+
+    <p class="booking__step" id="booking-step-2">2. Зв'яжіться зручним способом</p>
+    <p class="booking__clinic">
+      <span data-city-text="city">{lviv.city}</span>, <span data-city-text="address">{lviv.address}</span>
+    </p>
+    <a class="booking__phone" href={lviv.tel} data-city-href="tel"><span data-city-text="phone">{lviv.phone}</span></a>
+    <Messengers clinic={lviv} dynamic phone={false} class="channels--dialog" />
+    <dl class="hours hours--dialog">
+      {hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+    </dl>
+    <p class="booking__note">Працюємо за попереднім записом.</p>
+  </div>
+</dialog>

@@ -1,0 +1,58 @@
+---
+// Header: logo → #top, six anchors (W-R007), city switch, phone of the chosen city and booking (W-R003).
+// 390: logo, call icon of the chosen city, menu button (W-R004).
+import Logo from "./Logo.astro";
+import CitySwitch from "./CitySwitch.astro";
+import { clinics, cityOrder } from "../data/clinic";
+const nav = [
+  { href: "#aligners", label: "Елайнери" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#results", label: "Результати" },
+  { href: "#team", label: "Лікарі" },
+  { href: "#services", label: "Послуги" },
+  { href: "#contacts", label: "Контакти" },
+];
+const lviv = clinics.lviv;
+---
+<header class="site-header" data-header data-rec="W-R007,W-R003,W-R004">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="#top" aria-label="Villa Louisa — на початок сторінки">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list" role="list">
+        {nav.map((item) => (
+          <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <div class="site-nav__mobile-extra">
+        <CitySwitch label="Оберіть клініку" />
+        <div class="site-nav__clinics">
+          {cityOrder.map((id) => (
+            <p class="site-nav__clinic">
+              <span class="site-nav__clinic-city">{clinics[id].city}</span>
+              <span>{clinics[id].address}</span>
+              <a href={clinics[id].tel}>{clinics[id].phone}</a>
+            </p>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      <CitySwitch class="city-switch--header" label="Клініка для дзвінка" />
+      <a class="site-header__phone" href={lviv.tel} data-city-href="tel">
+        <span data-city-text="phone">{lviv.phone}</span>
+      </a>
+      <button type="button" class="btn btn--header" data-book>Записатися</button>
+      <a class="icon-btn site-header__call" href={lviv.tel} data-city-href="tel" aria-label={`Подзвонити: ${lviv.city}`} data-city-aria="call">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="icon-btn site-header__menu" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Відкрити меню</span>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>

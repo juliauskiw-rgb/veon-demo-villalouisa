@@ -1,0 +1,68 @@
+/* Hallmark · shape: narrative workflow · genre: editorial · theme: custom · job: book · idea: "Усмішка за планом: главная читается как персональный план лечения, где каждый шаг стоит на шкале времени с ценой и человеком" · vibe: "тихий тёплый дом, точный план, цены открыто"
+ * paper: #FAF9F7 porcelain sheets on #6E5F57 taupe salon · accent: none, value inversion (#2A2320 ink) · display: Noto Serif Display · body: Jost · hero: typographic on brand taupe, H1 three lines, first step with price, one booking action, plan scale with five ticks, both clinics with phones and hours · nav: transparent bar over taupe turning porcelain, six anchors, city switch, phone, booking · footer: deep taupe, two equal clinic columns, e-mail, legal line · imagery: client photos · signature: the plan scale, ticks in the hero become five steps and then a 0–60 month axis where each aligner package is a bar as long as its term with its price at the end
+ * axes: mid/high-contrast-serif/neutral · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: hero imagery, kept typographic on purpose (no client hero photo of quality; portrait hero is the niche stamp) and the plan scale carries the screen */
+/* Hallmark · answer F4 · one filled action per block: porcelain pill on taupe (hero), taupe pill on porcelain (aligners, contacts); other block actions are outlined; pressed toggles use an inset ring, not a fill */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts). */
+:root {
+  /* palette (concept §8.3) */
+  --color-brand: #6E5F57;
+  --color-brand-deep: #4A3F3A;
+  --color-ink: #2A2320;
+  --color-bg: #FAF9F7;
+  --color-surface: #ECE7E1;
+  --color-text-muted: #5E524C;
+  --color-on-brand-muted: #EAE3DC;
+  --color-border-ui: #8A7D75;
+
+  /* roles used by the base */
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-ink);
+  --color-on-brand: var(--color-bg);
+  --color-scrim: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  --color-hairline: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --color-hairline-on-brand: color-mix(in srgb, var(--color-bg) 30%, transparent);
+  --shadow-dialog: 0 24px 64px color-mix(in srgb, var(--color-ink) 28%, transparent);
+
+  /* type (concept §8.4) */
+  --font-display: "Noto Serif Display Variable", "Noto Serif Display", "Noto Serif Display Fallback", Georgia, serif;
+  --font-body: "Jost Variable", "Jost", "Jost Fallback", "Segoe UI", system-ui, sans-serif;
+  --fs-1: 0.875rem;                                   /* 14 */
+  --fs-2: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);    /* 16 → 17 */
+  --fs-3: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem);  /* 19 → 22 */
+  --fs-4: clamp(1.625rem, 1.45rem + 0.6vw, 2rem);      /* 26 → 32 */
+  --fs-5: clamp(2.125rem, 1.8rem + 1.3vw, 3rem);       /* 34 → 48 */
+  --fs-6: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);        /* 36 → 80 */
+  --fs-small: 0.9375rem;                              /* 15: secondary text in steps and cases */
+  --lh-display: 1.08;
+  --lh-text: 1.55;
+
+  /* grid and rhythm (concept §8.5) */
+  --container: 1320px;
+  --space: clamp(1.25rem, 0.4rem + 3.6vw, 3.75rem);   /* outer margin 20 → 60 */
+  --gutter: 1.5rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 8rem);       /* 72 → 128 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --radius: 4px;
+  --radius-pill: 999px;
+  --tap: 48px;
+  --header-h: 76px;
+
+  /* motion (concept §8.8) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --dur-ui: 240ms;
+  --dur-line: 800ms;
+}
+@media (max-width: 899px) {
+  :root { --header-h: 64px; }
+}
+/* metric fallbacks: same line width as the web fonts while they load (CLS 0) */
+@font-face { font-family: "Noto Serif Display Fallback"; src: local("Georgia"); size-adjust: 105.4%; }
+@font-face { font-family: "Jost Fallback"; src: local("Segoe UI"), local("Arial"); size-adjust: 95.2%; }

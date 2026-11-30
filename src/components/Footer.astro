@@ -1,0 +1,46 @@
+---
+// Footer: both clinics as equals, e-mail, future sections as FutureLink, legal line (W-R006).
+import Logo from "./Logo.astro";
+import Messengers from "./Messengers.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinics, cityOrder, hours, email, legalName } from "../data/clinic";
+const NOTE = "Розділ у розробці";
+const pages = ["Про клініку", "Ціни", "Наша команда", "Результати", "Відгуки", "Блог"];
+---
+<footer class="site-footer surface-brand" data-rec="W-R006">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="#top" aria-label="Villa Louisa — на початок сторінки"><Logo /></a>
+      <p class="site-footer__mail">
+        <a href={`mailto:${email}`}>{email}</a>
+      </p>
+    </div>
+    {cityOrder.map((id) => {
+      const c = clinics[id];
+      return (
+        <div class="site-footer__clinic">
+          <h2 class="site-footer__city">{c.city}</h2>
+          <p>{c.address}</p>
+          <p><a class="site-footer__tel" href={c.tel}>{c.phone}</a></p>
+          <Messengers clinic={c} phone={false} class="channels--footer" />
+          <dl class="hours">
+            {hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+          </dl>
+        </div>
+      );
+    })}
+    <nav class="site-footer__pages" aria-label="Розділи сайту">
+      <ul role="list">
+        {pages.map((p) => (<li><FutureLink note={NOTE}>{p}</FutureLink></li>))}
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__legal">
+    <p>{legalName}</p>
+    <ul role="list" class="site-footer__docs">
+      <li><FutureLink note={NOTE}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={NOTE}>Публічний договір</FutureLink></li>
+    </ul>
+    <p>© 2026 Villa Louisa</p>
+  </div>
+</footer>

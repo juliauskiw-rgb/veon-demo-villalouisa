@@ -1,0 +1,16 @@
+---
+// Real channels of one clinic: phone, Telegram, Viber, WhatsApp (veon/client.json → company.contacts).
+// `dynamic` binds the links to the city switch (src/scripts/site.ts); otherwise they stay fixed to `clinic`.
+import type { Clinic } from "../data/clinic";
+interface Props { clinic: Clinic; dynamic?: boolean; phone?: boolean; class?: string; }
+const { clinic, dynamic = false, phone = true, class: cls } = Astro.props;
+const bind = (k: string) => (dynamic ? { "data-city-href": k } : {});
+---
+<ul class:list={["channels", cls]} role="list">
+  {phone && (
+    <li><a class="channel channel--phone" href={clinic.tel} {...bind("tel")}>Подзвонити</a></li>
+  )}
+  <li><a class="channel" href={clinic.telegram} {...bind("telegram")} target="_blank" rel="noopener">Telegram</a></li>
+  <li><a class="channel" href={clinic.viber} {...bind("viber")}>Viber</a></li>
+  <li><a class="channel" href={clinic.whatsapp} {...bind("whatsapp")} target="_blank" rel="noopener">WhatsApp</a></li>
+</ul>

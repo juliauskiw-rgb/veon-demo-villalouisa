@@ -1,0 +1,13 @@
+---
+// «Львів / Київ» switch. Changes the phone and messengers in the header, the bottom bar and the booking window.
+import { clinics, cityOrder } from "../data/clinic";
+interface Props { label?: string; class?: string; }
+const { label = "Клініка", class: cls } = Astro.props;
+---
+<div class:list={["city-switch", cls]} role="group" aria-label={label}>
+  {cityOrder.map((id, i) => (
+    <button type="button" class="city-switch__btn" data-city-set={id} aria-pressed={i === 0 ? "true" : "false"}>
+      {clinics[id].city}
+    </button>
+  ))}
+</div>

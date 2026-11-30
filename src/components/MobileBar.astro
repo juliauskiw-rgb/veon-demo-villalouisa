@@ -1,0 +1,11 @@
+---
+// 390: bottom bar after the first screen — call and write to the chosen clinic (W-R004).
+import { clinics } from "../data/clinic";
+const lviv = clinics.lviv;
+---
+<div class="mobile-bar" data-mobile-bar data-rec="W-R004,G-R004,M-R004">
+  <a class="mobile-bar__btn mobile-bar__btn--call" href={lviv.tel} data-city-href="tel">
+    Подзвонити <span class="mobile-bar__city" data-city-text="city">{lviv.city}</span>
+  </a>
+  <button type="button" class="mobile-bar__btn" data-book>Написати</button>
+</div>
